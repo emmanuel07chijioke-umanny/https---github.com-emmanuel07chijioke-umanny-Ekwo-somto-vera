@@ -13,46 +13,45 @@
   <header>
     <nav class="nav-bar">
       <h2 class="logo"><span class="lspan">&lt;Somto's&gt;</span>Portfolio</h2>    
-      <ul class="nav-links" id="navLinks">
-        <li>
-          <a href="#">
-            Home
-          </a>
-        </li>
-        <li>
-          <a href="#about">
-            About
-          </a>
-        </li>
-        <li>
-          <a href="#services">
-            Services
-          </a>
-        </li>
-        <li>
-          <a href="#contact">
-            Contact
-          </a>
-        </li>
+            <ul class="nav-links" id="nav-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
       </ul>
+      <button class="hamburger" id="hamburger"
+        aria-label="Open navigation"
+        aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
       </nav>
+      
+    
         </header>
     <div class="main">
-      <div class="main-text">
-          <!--<h3 class="web"><span>Hello!</span> Welcome to my website</h3>
-        </marquee>-->
-        <h1 class="intro">Hi, I'm <span>Somto Vera,</span></h1>
-        <h2 class="end">I'm a <span>Frontend </span>Web developer </h2>
-        <p class="info">
-           I'm passionate about creating beautiful, modern and responsive websites.</p>
-        <p class="info">I design sleek and high performing digital experiences, blending innovation,<br> quality and impact.</p>
-        <a href="#services"><marquee behavior="alternate" direction="left" scrollamount="6"><button class="btn-project">What I offer</button></marquee></a>
-      <a href="#contact"><marquee behavior="alternate" direction="right" scrollamount="6"><button class="btn-contact">Contact Me</button></marquee></a>
-      </div>
       <div class="main-img">
         <img src="pics.png" alt="profile picture" class="image">
       </div>
+
+      <div class="main-text">
+                <h1 class="intro">Hi, I'm <span>Somto Vera,</span></h1>
+        <h2 class="end">I'm a <span>Frontend </span>Web developer </h2>
+        <p class="info">
+           I'm passionate about creating beautiful, modern and responsive websites.</p>
+        <p class="info">I design sleek and high performing digital experiences, blending innovation,
+          <br> quality and impact.</p>
+        
+      </div>
     </div>
+    <a href="#services"><marquee behavior="alternate" direction="left" scrollamount="6">
+          <button class="btn-project">What I offer</button>
+        </marquee></a>
+      <a href="#contact"><marquee behavior="alternate" direction="right" scrollamount="6">
+        <button class="btn-contact">Contact Me</button>
+      </marquee></a>
     <section id="about" class="about" >
       <div class="main-abt">
         <h1 class="abt">ABOUT ME</h1>
@@ -67,15 +66,16 @@
         <P>To create beautiful, functional, and accessible websites that make the digital experience better for everyone.</P>
         
       </div>
-    </section>
+   
     <div>
       <h3 class="skill">MY TECHNICAL SKILLS</h3>
       <ul>
         <li>&lt;HTML&gt;</li>
-        <li>&lt;CSS&gt;</li>
+        <li>{CSS}</li>
         <li>Python</li>
       </ul>
     </div>
+  </section>
    <section id="services" class="services">
     <h2>My Services</h2>
     <p class="can-do">What I offer</p>
@@ -146,7 +146,7 @@
           <a href="https://wa.me/+2348037622468" target="blank">Whatsapp</a>
         </div>
       </div>
-    </section>
+    
     <div class="contact-form">
       <h3>Send Me a Message</h3>
       <form action="#">
@@ -160,11 +160,34 @@
 
       </form>
     </div>
-    
+  </div>
    </section>
 
-  <footer>copyright &copy; 2026 all right reserved</footer>
 
+
+
+
+
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("nav-links");
+    
+    hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        navLinks.classList.toggle("active");
+    
+        const isOpen = hamburger.classList.contains("active");
+        hamburger.setAttribute("aria-expanded", isOpen);
+    });
+    
+    document.querySelectorAll(".nav-links a").forEach(link => {
+        link.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navLinks.classList.remove("active");
+            hamburger.setAttribute("aria-expanded", "false");
+        });
+    });
+    </script>
   
 </body>
 </html>
